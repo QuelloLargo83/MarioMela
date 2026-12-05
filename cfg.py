@@ -28,6 +28,7 @@ match SYSTEM:
 ########################################
 FPS = 60
 TIMER_meleSet = 1000        # millisecondi intervallo di apparizione mele
+TIMER_cherrySet = 4000       # millisecondi intervallo di apparizione ciliegie
 TIMER_giocoSet = 1000       # velocita tempo di gioco
 MAX_TIME = 120             # timeout gioco
 MARIO_X_INIT = 100
@@ -43,6 +44,7 @@ CHOICE_IMAGE = 'IMMAGINI'+ bars + 'mushroom.png'
 P1_IMAGE = 'IMMAGINI'+ bars + 'mario.png'
 P2_IMAGE = 'IMMAGINI'+ bars + 'peach_r.png'
 MELA_IMG = 'IMMAGINI'+ bars + 'mela.png'
+CHERRY_IMG = 'IMMAGINI'+ bars + 'cherry.png'
 BOWSER_IMG = 'IMMAGINI' + bars + 'bowser.png'
 GAME_OVER_IMG = 'IMMAGINI'+ bars + 'gameover.png'
 GAME_OVER_SOUND = 'MUSIC'+ bars + 'smb_gameover.wav'

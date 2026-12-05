@@ -3,12 +3,14 @@
 import pygame
 import math
 import os
+import audioop
 from OptionChooser import *
 from ScoreMng import *
 from cfg import *
 from Bowser import *
 from Mario import *
-
+from Mela import *
+from Cherry import *
 
 # settaggio percorso e file database
 cwd = os.path.dirname(__file__)
@@ -43,6 +45,10 @@ bowserMovinit = 10 # Bowser range spostamento iniziale
 #timer frequenza mele
 TIMER_mele = pygame.USEREVENT
 pygame.time.set_timer(TIMER_mele,TIMER_meleSet) #il secondo parametro indica ogni quanto viene triggerato il timer
+
+#timer frequenza ciliegie
+TIMER_cherry = pygame.USEREVENT +2
+pygame.time.set_timer(TIMER_cherry,TIMER_cherrySet) #il secondo parametro indica ogni quanto viene triggerato il timer
 
 #timer di gioco
 Timer_gioco = pygame.USEREVENT +1 
@@ -101,29 +107,7 @@ def SchermataIniziale():
     ###############################
 
 
-class mela_c():
-    def __init__(self, image, screen_width, screen_height):
-        self.x = random.randint(0,screen_width)                        # dimensione random da 0 fino alla larghezza massima dello schermo di gioco
-        self.y = random.randint(0,screen_height - 55)                       # non devono comparire sotto al pavimento (altezza schermo - altezza pavimento)
-        self.image = image
-        self.rect = self.image.get_rect(center = (self.x,self.y)) # creo un rettangolo intorno all'oggetto
-        self.attrib = ''
-    
-    def disegna(self):
-        """disegna la mela con il suo rettangolo
-        """
-        screen.blit(self.image,self.rect)
-    
-    def check_collision(self): 
-        """controllo la collisione tra personaggi e mele
-        """
-        if MainCharacter.rect.colliderect(self.rect):
-            self.attrib = (str(self.__getattribute__))          # ricavo un id della mela che ha generato la collisione
-            mangia_mela()
 
-        if bowserobj.rect.colliderect(self.rect):
-            self.attrib = (str(self.__getattribute__))          # ricavo un id della mela che ha generato la collisione
-            mangia_mela_bowser()
 
 
 ############      
@@ -191,21 +175,51 @@ def pausa():
                 pygame.mixer.music.unpause()
                 pausa = False
 
-# cancella la mela che ha generato la collisione
-def mangia_mela():
-    """gestione evento collisione tra Mario e la mela
-    """
-    global Punteggio
-    Punteggio = MainCharacter.mangia_mela(mele,mela_sound, Punteggio)
 
-
-def mangia_mela_bowser():
-    bowserobj.mangia_mela(mele, mela_sound)
 
     
+_fast_music_cache = {}   # velocità -> pygame.mixer.Sound già ricampionato
+_fast_music_channel = None
+
+def StopFastMusic():
+    """Ferma l'eventuale musica velocizzata
+    """
+    if _fast_music_channel is not None:
+        _fast_music_channel.stop()
+
+def SetMusicSpeed(speed=1.0):
+    """Cambia la velocità di riproduzione della musica principale.
+    pygame.mixer.music non supporta la velocità, quindi il brano viene
+    ricampionato: aumentando la velocità aumenta anche l'intonazione.
+
+    Args:
+        speed (float): fattore di velocità (1.0 = normale, 1.5 = 50% più veloce)
+    """
+    global _fast_music_channel
+    if speed <= 0:
+        raise ValueError("speed deve essere maggiore di 0")
+
+    if speed == 1.0:
+        StopFastMusic()
+        pygame.mixer.music.load(MAIN_THEME)
+        pygame.mixer.music.play(-1)
+        return
+
+    if speed not in _fast_music_cache:
+        freq, fmt, channels = pygame.mixer.get_init()
+        raw = pygame.mixer.Sound(MAIN_THEME).get_raw()
+        # interpreto i campioni come se fossero a freq*speed Hz e li riporto a freq Hz
+        fast, _ = audioop.ratecv(raw, abs(fmt) // 8, channels, int(freq * speed), freq, None)
+        _fast_music_cache[speed] = pygame.mixer.Sound(buffer=fast)
+
+    pygame.mixer.music.stop()
+    StopFastMusic()
+    _fast_music_channel = _fast_music_cache[speed].play(loops=-1)
+
 def InitMusic():
     """Inizializzazione musica di sistema
     """
+    StopFastMusic()
     pygame.mixer.pre_init(22050, 16, 2, 8192)
     pygame.mixer.music.load(MAIN_THEME)
     pygame.mixer.music.play(-1)
@@ -216,6 +230,10 @@ def inizializza():
     global mele
     mele = []
     mele.append(mela_c(mela_dis, width, height))           #inizio a popolare la la lista di istanze della classe mele_c
+
+    global cherry
+    cherry = []
+    cherry.append(Cherry(CHERRY_IMG, random.randint(0, width), random.randint(0, height)))
     
     InitMusic()
     mario = SchermataIniziale()
@@ -233,7 +251,9 @@ def disegna():
     if left == True:
         MainCharacter.disegna_flip(screen) # TEST
     for m in mele:
-        m.disegna()
+        m.disegna(screen)
+    for c in cherry:
+        c.disegna(screen)
 
     #disegno il punteggio
     myFont = pygame.font.SysFont(FONTNAME, 36)
@@ -254,7 +274,28 @@ def collisione():
     """gestione collisione tra i vari oggetti dello schermo
     """
     for m in mele:
-        m.check_collision()
+        # m.check_collision()
+        if MainCharacter.rect.colliderect(m.rect):
+            # m.attrib = (str(m.__getattribute__))          # ricavo un id della mela che ha generato la collisione
+            mela_sound.play()
+            mele.remove(m)
+            global Punteggio
+            Punteggio += 1
+            
+        if bowserobj.rect.colliderect(m.rect):
+            mela_sound.play()
+            mele.remove(m)  
+            bowserobj.InitMov +=2
+
+    for c in cherry:
+        if MainCharacter.rect.colliderect(c.rect):
+            cherry.remove(c)
+            MainCharacter.IncreaseSpeed(0.6) # aumento velocità di Mario
+            SetMusicSpeed(1.25)              # aumento la velocità della musica
+            # reimposto la velocità dopo alcuni secondi
+            pygame.time.set_timer(pygame.USEREVENT + 2, 10000)
+
+        
 
 def aggiorna():
     """gestione aggiornamento schermo
@@ -279,6 +320,10 @@ while 1:
         # chiudo la finestra, chiudo il gioco
         # if event.type == pygame.QUIT:
         #    pygame.quit()     
+        if event.type == pygame.USEREVENT + 2:
+            MainCharacter.ResetSpeed()
+            SetMusicSpeed(1.0)
+            pygame.time.set_timer(pygame.USEREVENT + 2, 0) # stop the timer
         
         if (event.type == pygame.KEYDOWN and event.key ==  pygame.K_ESCAPE):
                 pygame.quit()
@@ -291,22 +336,26 @@ while 1:
             #global counter_gioco
             counter_gioco -= 1    
 
+        #aggiungo le ciliegie a tempo
+        if event.type == TIMER_cherry:
+            cherry.append(Cherry(CHERRY_IMG, random.randint(0, width), random.randint(0, height)))
+
 
         # muovo mario con le frecce
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_RIGHT):
-            MainCharacter.rect.centerx += 20
+            MainCharacter.moveCharacter(10, 0)
             left = False
         
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_LEFT):
-            MainCharacter.rect.centerx -=20
+            MainCharacter.moveCharacter(-10, 0)
             left = True
         
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_UP):
             mariojump_sound.play()
-            MainCharacter.rect.centery -= 80
+            MainCharacter.moveCharacter(0, -70)
             
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_DOWN):
-            MainCharacter.rect.centery +=20
+            MainCharacter.moveCharacter(0, 10)
 
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE):
             pausa()
