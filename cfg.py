@@ -40,6 +40,7 @@ MARIO_ANGLE = random.uniform(0, math.pi*2)
 FONTCOLOR = (255,255,255)   # colore delle scritte
 FONTNAME = 'Consolas'
 BG_IMAGE = 'IMMAGINI'+ bars + 'background.png'
+BG_IMAGE_MENU = 'IMMAGINI'+ bars + 'background_menu.png'
 CHOICE_IMAGE = 'IMMAGINI'+ bars + 'mushroom.png'
 P1_IMAGE = 'IMMAGINI'+ bars + 'mario.png'
 P2_IMAGE = 'IMMAGINI'+ bars + 'peach_r.png'

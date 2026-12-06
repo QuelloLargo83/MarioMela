@@ -79,7 +79,7 @@ def SchermataIniziale():
     ### SCHERMATA INIZIALE ####
     winOption = OptionChooser(
                             screen, 
-                            bg=BG_IMAGE,
+                            bg=BG_IMAGE_MENU,
                             choiceimg=CHOICE_IMAGE,
                             p1image=P1_IMAGE,
                             p2image=P2_IMAGE,
@@ -116,6 +116,11 @@ def SchermataIniziale():
 def stop():
     """Definisce cosa avviene in caso di gameover
     """
+    # spegni ogni altra musica assicurandoti che non ci siano conflitti con il suono di game over
+    pygame.mixer.music.stop()
+    StopFastMusic()     # musica velocizzata (ciliegia), che gira su un canale a parte
+    pygame.mixer.stop() # eventuali effetti sonori ancora in riproduzione
+    # carica e riproduci il suono di game over
     pygame.mixer.music.load(GAME_OVER_SOUND)
     pygame.mixer.music.play(0)
     pausa = True
