@@ -51,20 +51,21 @@ class OptionChooser(Window):
     def disegnaschermo(self):
         """disegna tutti gli elementi della finestra
         """
+        Y_OFFSET = 140 # offset verticale per posizionare gli elementi rispetto allo sfondo
         self.screen.blit(self.sfondo, (0,0))
         # self.playsound()
 
         # disegno i personaggi per la scelta 
-        self.screen.blit(self.personaggio1, self.p1_rect)
-        self.screen.blit(self.personaggio2, self.p2_rect)
+        self.screen.blit(self.personaggio1, self.p1_rect.move(0,Y_OFFSET))
+        self.screen.blit(self.personaggio2, self.p2_rect.move(0,Y_OFFSET))
 
         # disegno l'immagine della scelta
-        self.screen.blit(self.sceltaimg,self.scelta_rect)
+        self.screen.blit(self.sceltaimg,self.scelta_rect.move(0,Y_OFFSET))
         
         # scrivo cosa fare
         myFont = pygame.font.SysFont(self.font, 36)
-        Label_ScegliPers = myFont.render('SCEGLI IL PERSONAGGIO', 1, self.fontcolor)
-        self.screen.blit(Label_ScegliPers, (self.p1_rect.centerx, self.p1_rect.centery - self.personaggio1.get_height()))   
+        Label_ScegliPers = myFont.render('CHOOSE YOUR PLAYER', 1, self.fontcolor)
+        self.screen.blit(Label_ScegliPers, (self.p1_rect.centerx, self.p1_rect.centery - self.personaggio1.get_height() + Y_OFFSET) )   
 
         
         
@@ -79,7 +80,8 @@ class OptionChooser(Window):
                 self.playerName = self.input_player_name()[1]
                 # print("ci siamo " + self.playerName)
                 self.gettingPlayer=False
-                
+
+
             ## muovo l'immagine della scelta del personaggio
             if (event.type == pygame.KEYDOWN and event.key == pygame.K_UP):
                 self.scelta_rect.centery = self.p1_rect.centery
@@ -105,6 +107,10 @@ class OptionChooser(Window):
             # gestione uscita dal gioco in fase di scelta
             if (event.type == pygame.KEYDOWN and event.key ==  pygame.K_ESCAPE):
                 pygame.quit()
+
+        # se il nome del giocatore è stato inserito, mostro il messaggio di benvenuto
+        if self.playerName:
+            self.draw_text("WELCOME " + self.playerName, 100, 450, (255,255,255))
 
     def aggiorna(self):
         """aggiorna lo schermo
@@ -133,8 +139,8 @@ class OptionChooser(Window):
             _type_: la scritta con il nome [0] e il nome stesso [1]
         """
         word=""
-        question = "Inserisci il tuo nome : "
-        self.draw_text(question,300,400, (255,255,255)) #example asking name
+        question = "ENTER YOUR NAME : "
+        self.draw_text(question,100,400, (255,255,255)) #example asking name
         pygame.display.flip()
         done = True
         while done:
