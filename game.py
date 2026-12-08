@@ -127,7 +127,7 @@ def stop():
 
     #avviso che si puo ricominciare
     myFont = pygame.font.SysFont(FONTNAME, 14)
-    Label = myFont.render("PREMI SPAZIO PER RICOMINCIARE", 1, FONTCOLOR)
+    Label = myFont.render("PRESS SPACE TO RESTART", 1, FONTCOLOR)
     screen.blit(Label, (width/2-60,height/2+100))
     screen.blit(gameover,(width/2 - 130,height/2)) #disegno gameover
     bowserobj.reinitMovDisplacement()

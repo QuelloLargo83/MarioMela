@@ -140,14 +140,18 @@ class OptionChooser(Window):
         """
         word=""
         question = "ENTER YOUR NAME : "
-        self.draw_text(question,100,400, (255,255,255)) #example asking name
-        pygame.display.flip()
         done = True
         while done:
+            altezza_testo = 600
+            self.screen.blit(self.sfondo, (0,0))
+            self.draw_text(question, 100, altezza_testo, (255,255,255))
+            self.draw_text(word, 70 +len(question)* self.fontsize /1.5 , altezza_testo, (255,0,0))
+            pygame.display.flip()
+
             for event in pygame.event.get():
                 if event.type==pygame.QUIT:
                     pygame.quit()
-    
+
                 # leggo qualsiasi lettera per formare il nome
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_a:
@@ -219,8 +223,12 @@ class OptionChooser(Window):
                     if event.key == pygame.K_9:
                         word+=chr(event.key)
 
-                    # mi fermo quando premo return 
+                    # cancello l'ultima lettera quando premo backspace
+                    if event.key == pygame.K_BACKSPACE:
+                        word = word[:-1]
+
+                    # mi fermo quando premo return
                     if event.key == pygame.K_RETURN:
                         done=False
-    
-        return self.draw_text(word,300 + len(question)* self.fontsize / 1.5 ,400, (255,0,0)), word
+
+        return self.draw_text(word, 300 + len(question)* self.fontsize / 1.5, 400, (255,0,0)), word
