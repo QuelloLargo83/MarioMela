@@ -35,7 +35,9 @@ mela_dis = pygame.image.load(MELA_IMG)
 gameover = pygame.image.load(GAME_OVER_IMG)
 gameover = pygame.transform.scale2x(gameover) # raddoppio le dimensioni di gameover
 mela_sound = pygame.mixer.Sound(MELA_HIT_SOUND)     
+mela_sound.set_volume(0.8)
 mariojump_sound = pygame.mixer.Sound(MARIO_JUMP_SOUND)
+mariojump_sound.set_volume(0.2)
 Punteggio = 0
 player_name = "player"
 # coordinate iniziali di bowser
