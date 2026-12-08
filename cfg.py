@@ -55,4 +55,5 @@ MARIO_JUMP_SOUND = 'SFX'+ bars + 'marioJump.mp3'
 MAIN_THEME = 'MUSIC'+ bars + 'maintheme.ogg'
 DB_PATH_NAME = 'DB'
 SCORE_DB_FILE = 'scores.db'
+PIXEL_BASE_BACKGROUND = 100
 #################################################

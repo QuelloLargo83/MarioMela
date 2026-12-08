@@ -234,11 +234,11 @@ def inizializza():
     """
     global mele
     mele = []
-    mele.append(mela_c(mela_dis, width, height))           #inizio a popolare la la lista di istanze della classe mele_c
+    mele.append(mela_c(mela_dis, width, height-PIXEL_BASE_BACKGROUND))           #inizio a popolare la la lista di istanze della classe mele_c
 
     global cherry
     cherry = []
-    cherry.append(Cherry(CHERRY_IMG, random.randint(0, width), random.randint(0, height)))
+    cherry.append(Cherry(CHERRY_IMG, random.randint(0, width), random.randint(0, height -PIXEL_BASE_BACKGROUND)))
     
     InitMusic()
     mario = SchermataIniziale()
@@ -343,7 +343,7 @@ while 1:
 
         #aggiungo le ciliegie a tempo
         if event.type == TIMER_cherry:
-            cherry.append(Cherry(CHERRY_IMG, random.randint(0, width), random.randint(0, height)))
+            cherry.append(Cherry(CHERRY_IMG, random.randint(0, width), random.randint(0, height -PIXEL_BASE_BACKGROUND)))
 
 
         # muovo mario con le frecce
