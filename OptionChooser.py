@@ -6,7 +6,7 @@ class OptionChooser(Window):
     """classe per gestione schermata iniziale opzioni
     """
 
-    def __init__(self, screen, bg, choiceimg, p1image, p2image, font, fontcolor):
+    def __init__(self, screen, bg, choiceimg, p1image, p2image, p3image, font, fontcolor):
         super().__init__
         self.ret_scelta = 1 # default scelta mario
         self.running = 1
@@ -22,6 +22,7 @@ class OptionChooser(Window):
         # carico i personaggi per la scelta sulla finestra iniziale
         self.personaggio1 = pygame.image.load(p1image)
         self.personaggio2 = pygame.image.load(p2image)
+        self.personaggio3 = pygame.image.load(p3image)
 
         self.h1 = self.personaggio1.get_height()
 
@@ -33,6 +34,7 @@ class OptionChooser(Window):
         # disegno i rettangoli intorno ai personaggi e li posiziono rispetto al centro del bg
         self.p1_rect = self.personaggio1.get_rect( center= (self.screencenter[0], self.screencenter[1]))
         self.p2_rect = self.personaggio2.get_rect( center= (self.screencenter[0], self.h1 + 50 + self.screencenter[1]))
+        self.p3_rect = self.personaggio3.get_rect( center= (self.screencenter[0], self.h1*2 + 100 + self.screencenter[1])) 
 
         # posiziono subito la scelta di fianco al primo personaggio
         self.scelta_rect = self.sceltaimg.get_rect(center = (self.p1_rect.centerx +  70 , self.p1_rect.centery))
@@ -58,6 +60,7 @@ class OptionChooser(Window):
         # disegno i personaggi per la scelta 
         self.screen.blit(self.personaggio1, self.p1_rect.move(0,Y_OFFSET))
         self.screen.blit(self.personaggio2, self.p2_rect.move(0,Y_OFFSET))
+        self.screen.blit(self.personaggio3, self.p3_rect.move(0,Y_OFFSET))
 
         # disegno l'immagine della scelta
         self.screen.blit(self.sceltaimg,self.scelta_rect.move(0,Y_OFFSET))
@@ -86,19 +89,27 @@ class OptionChooser(Window):
             if (event.type == pygame.KEYDOWN and event.key == pygame.K_UP):
                 self.scelta_rect.centery = self.p1_rect.centery
             if (event.type == pygame.KEYDOWN and event.key == pygame.K_DOWN):
-                self.scelta_rect.centery = self.p2_rect.centery
+                if self.scelta_rect.centery == self.p1_rect.centery:
+                    self.scelta_rect.centery = self.p2_rect.centery
+                elif self.scelta_rect.centery == self.p2_rect.centery:
+                    self.scelta_rect.centery = self.p3_rect.centery
+            if (event.type == pygame.KEYDOWN and event.key == pygame.K_UP):
+                if self.scelta_rect.centery == self.p3_rect.centery:
+                    self.scelta_rect.centery = self.p2_rect.centery
+                elif self.scelta_rect.centery == self.p2_rect.centery:
+                    self.scelta_rect.centery = self.p1_rect.centery
 
             ## alla pressione di RETURN esco e raccolgo le scelte
             if (event.type == pygame.KEYDOWN and event.key ==  pygame.K_RETURN):
             
                 ## gestione scelta del personaggio
                 match self.scelta_rect.centery:
-                
                     case self.p1_rect.centery: 
                         self.ret_scelta = 1
-                
                     case self.p2_rect.centery: 
                         self.ret_scelta = 2
+                    case self.p3_rect.centery:
+                        self.ret_scelta = 3
 
                 ## chiudo la finestra
                 self.running = 0

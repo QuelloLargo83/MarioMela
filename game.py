@@ -85,6 +85,7 @@ def SchermataIniziale():
                             choiceimg=CHOICE_IMAGE,
                             p1image=P1_IMAGE,
                             p2image=P2_IMAGE,
+                            p3image=P3_IMAGE,
                             font=FONTNAME,
                             fontcolor=FONTCOLOR
                             )
@@ -97,6 +98,7 @@ def SchermataIniziale():
     global player_name
     player_name = winOption.playerName
 
+    # aggiorno l'immagine del protagonista in base alla scelta effettuata
     match int(winOption.ret_scelta):
         case 1:
             MainCharacter.Image = P1_IMAGE #test
@@ -104,6 +106,9 @@ def SchermataIniziale():
         case 2:
             MainCharacter.Image = P2_IMAGE #test
             MainCharacter.gameImage = pygame.image.load(P2_IMAGE) #test
+        case 3:
+            MainCharacter.Image = P3_IMAGE #test
+            MainCharacter.gameImage = pygame.image.load(P3_IMAGE) #test
     
     return MainCharacter.gameImage
     ###############################
