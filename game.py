@@ -295,7 +295,7 @@ def collisione():
     for c in cherry:
         if MainCharacter.rect.colliderect(c.rect):
             cherry.remove(c)
-            MainCharacter.IncreaseSpeed(0.6) # aumento velocità di Mario
+            MainCharacter.IncreaseSpeed(MARIO_SPEED_INCREASE) # aumento velocità di Mario
             SetMusicSpeed(1.25)              # aumento la velocità della musica
             # reimposto la velocità dopo alcuni secondi
             pygame.time.set_timer(pygame.USEREVENT + 2, 10000)

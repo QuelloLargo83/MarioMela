@@ -36,6 +36,7 @@ MARIO_Y_INIT = 973
 left = False                # parto con mario girato a dx
 VEL_grav = 2
 MARIO_SPEED = 0.01
+MARIO_SPEED_INCREASE = 0.9
 MARIO_ANGLE = random.uniform(0, math.pi*2)
 FONTCOLOR = (255,255,255)   # colore delle scritte
 FONTNAME = 'Consolas'
