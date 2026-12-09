@@ -10,4 +10,8 @@ Ogni volta che mangia una mela aumenta il punteggio.
 
 Il gioco termina dopo 60 secondi.
 
+# INSTALLAZIONE
+
+Usare il comando make per lanciare il programma
+
 ![gif](IMMAGINI/MARIOMELA.gif)
