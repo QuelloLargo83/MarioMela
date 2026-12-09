@@ -20,7 +20,7 @@ BIN = bin
 EXE =
 
 # check if python3.11 is installed
-$(info "[LINUX]Checking for python3.11...")
+$(info "[LINUX] Checking for python3.11...")
 PYTHON3_11 := $(shell command -v python3.11 2> /dev/null)
 
 # set the python variable based on whether python3.11 is installed
