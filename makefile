@@ -1,12 +1,15 @@
 VENV = venv
 
 ifeq ($(OS),Windows_NT)
+###########################################################
+####       WINDOWS   ######################################
+###########################################################
 RM = rmdir /s /Q
 BIN = Scripts
 EXE = .exe
 
 # check if python3.11 is installed on windows (py launcher first, then python)
-$(info "[WINDOWS]Checking for python3.11...")
+$(info "[WINDOWS] Checking for python3.11...")
 ifneq ($(findstring Python 3.11,$(shell py -3.11 --version 2>&1)),)
 python = py -3.11
 else ifneq ($(findstring Python 3.11,$(shell python --version 2>&1)),)
@@ -14,6 +17,12 @@ python = python
 else
 $(error [WINDOWS] python3.11 is not installed)
 endif
+############# End of Windows specific settings #######################
+
+
+###########################################################
+####       LINUX / MAC   ##################################
+###########################################################
 else
 RM = rm -rf
 BIN = bin
@@ -31,6 +40,7 @@ else
 $(info "[LINUX] python3.11 is installed")
 python = python3.11
 endif
+############# End of Linux specific settings #######################
 endif
 
 PYTHON = $(VENV)/$(BIN)/python$(EXE)
