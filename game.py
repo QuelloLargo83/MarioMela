@@ -1,5 +1,7 @@
 #!/usr/bin/python3
 
+from time import sleep
+
 import pygame
 import math
 import os
@@ -65,7 +67,7 @@ pygame.time.set_timer(Timer_gioco,TIMER_giocoSet)
 ScMng = ScoreMng(dbfile, screen) 
 
 # Init Oggetto Bowser
-bowserobj = Bowser(BOWSER_IMG, bowserXinit, bowserYinit, bowserMovinit)
+bowserobj = Bowser(BOWSER_IMG, bowserXinit, bowserYinit, bowserMovinit, counter_gioco)
 
 # Init Oggetto Protagonista
 MainCharacter = Mario(P1_IMAGE, MARIO_X_INIT, MARIO_Y_INIT)
@@ -266,6 +268,7 @@ def disegna():
         m.disegna(screen)
     for c in cherry:
         c.disegna(screen)
+    
 
     #disegno il punteggio
     myFont = pygame.font.SysFont(FONTNAME, 36)
@@ -345,6 +348,7 @@ while 1:
         if event.type == TIMER_mele:
             mele.append(mela_c(mela_dis, width, height))
 
+        # aggiornamento timer di gioco per bowser
         if event.type == Timer_gioco:
             #global counter_gioco
             counter_gioco -= 1    
@@ -372,7 +376,11 @@ while 1:
 
         if (event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE):
             pausa()
-    
+
+        # aggiornamento timer di gioco per bowser
+        bowserobj.actualtimer = counter_gioco
+
+ 
     #############################
     ## LIMITI MOVIMENTI MARIO ###
     #############################
@@ -397,6 +405,15 @@ while 1:
     aggiorna()
     collisione() # controllo collisione con le mele
     bowser_collision = bowserobj.check_collision(mario_rect) # controllo collisione con bowser
+    
+    # controllo collisione di Mario con le fireballs di bowser
+    for fb in bowserobj.Fireballs:
+        fb.check_collision(mario_rect)
+        if fb.collision:
+            print("Mario hit by fireball!")
+            counter_gioco = MAX_TIME
+            stop()        
+            mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
     
 
     # se il personaggio colpisce il cattivo

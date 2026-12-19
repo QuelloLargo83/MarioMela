@@ -1,0 +1,32 @@
+import pygame
+
+class Fireball():
+    def __init__(self, x, y, speed,image):
+        super().__init__()
+        self.image = pygame.image.load(image).convert_alpha()
+        self.rect = self.image.get_rect(center=(x, y))
+        self.speed = speed
+        self.collision = False
+    
+    def move(self, dx, dy):
+        self.rect.x += dx + self.speed
+        self.rect.y += dy + self.speed
+        if self.rect.right < 0 or self.rect.left > pygame.display.get_surface().get_width():
+            self.kill()
+        if self.rect.bottom < 0 or self.rect.top > pygame.display.get_surface().get_height():
+            self.kill()
+
+    def disegna(self, screen):
+        screen.blit(self.image, self.rect)
+
+    def kill(self):
+        pass
+
+    def check_collision(self, other_rect):
+        if not hasattr(self, 'collision'):
+            self.collision = False
+        if self.rect.colliderect(other_rect):
+            self.collision = True
+        else:
+            self.collision = False
+        return self.collision

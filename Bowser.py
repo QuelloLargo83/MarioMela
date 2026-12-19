@@ -1,8 +1,13 @@
+import re
+
 import pygame
+import cfg
+import random
 from PowerBar import PowerBar
+from Fireball import Fireball
 
 class Bowser():
-    def __init__(self, image, x,y, InitMov):
+    def __init__(self, image, x,y, InitMov, actualtimer):
         self.dis = pygame.image.load(image)
         self.x = x                        
         self.y = y
@@ -11,12 +16,45 @@ class Bowser():
         self.collision = 0
         self.InitMov = InitMov
         self.InitMovMem = InitMov # mem init mov                     
+        self.actualtimer = actualtimer
         self.rect = self.dis.get_rect(center = (self.x,self.y)) # creo un rettangolo intorno all'oggetto
         self.PowerBar = PowerBar(100)
+        self.FireballActive = False
+        self.Fireball = Fireball(self.x, self.y, self.InitMov,cfg.FIREBALL_IMG)
+        self.limitFireballPower = cfg.BOWSER_POWER_LEVEL_THRESHOLD # limite della percentuale di potenza necessaria per attivare la fireball
+        self.Fireballs = []
+        self.left = False
     
     def disegna(self, screen):
         screen.blit(self.dis,self.rect)
         self.PowerBar.disegna(screen,300, 20, 200, 20)
+
+        if self.PowerBar.current_power >= self.limitFireballPower:
+            #  print("Fireball activated")
+             self.FireballActive = True
+
+        if self.left:
+            self.disegna_flip(screen)
+            fireballDirection = -1
+        else:
+            fireballDirection = 1
+    
+        # print(f"Current orientation: {'left' if self.left else 'right'}")
+
+        # ogni due tick del timer di gioco, muovo la fireball se attiva
+        # ne devo creare una nuova istanza ogni volta che si muove
+        if self.FireballActive and self.actualtimer % 2 == 0:
+            #  print(f"Fireball active at timer: {self.actualtimer}")
+             self.Fireballs.append(Fireball( fireballDirection * 50 + self.rect.centerx, self.rect.centery , self.InitMov,cfg.FIREBALL_IMG))
+            
+             for fb in self.Fireballs:
+                 fb.disegna(pygame.display.get_surface())
+                 fb.move(self.InitMov * fireballDirection, 1 * fireballDirection)
+
+  
+    def disegna_flip(self, screen):
+        flipped_dis = pygame.transform.flip(self.dis, True, False)
+        screen.blit(flipped_dis, self.rect)
 
     def check_collision(self,other_rect): 
         """controllo la collisione con il personaggio
@@ -33,8 +71,10 @@ class Bowser():
         match dir:
             case 1: #right
                 self.rect.centerx += self.InitMov
+                self.left = False
             case 2: #left
                 self.rect.centerx -= self.InitMov
+                self.left = True
             case 3: #up
                 self.rect.centery += self.InitMov
             case 4: #down
@@ -92,5 +132,7 @@ class Bowser():
             amount (int): quantità di potenza da aggiungere
         """
         self.PowerBar.increase_power(amount)
-        print(f"Updated power: {self.PowerBar.current_power}")
-    
+        # print(f"Updated power: {self.PowerBar.current_power}")
+
+        
+            

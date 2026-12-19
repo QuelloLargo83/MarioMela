@@ -47,6 +47,7 @@ P1_IMAGE = 'IMMAGINI'+ bars + 'mario.png'
 P2_IMAGE = 'IMMAGINI'+ bars + 'peach_r.png'
 P3_IMAGE = 'IMMAGINI'+ bars + 'luigi.png'
 MELA_IMG = 'IMMAGINI'+ bars + 'mela.png'
+FIREBALL_IMG = 'IMMAGINI'+ bars + 'fireball.png'
 CHERRY_IMG = 'IMMAGINI'+ bars + 'cherry.png'
 BOWSER_IMG = 'IMMAGINI' + bars + 'bowser.png'
 GAME_OVER_IMG = 'IMMAGINI'+ bars + 'gameover.png'
@@ -57,4 +58,5 @@ MAIN_THEME = 'MUSIC'+ bars + 'maintheme.ogg'
 DB_PATH_NAME = 'DB'
 SCORE_DB_FILE = 'scores.db'
 PIXEL_BASE_BACKGROUND = 100
+BOWSER_POWER_LEVEL_THRESHOLD = 0 # livello di potenza necessario per Bowser per attaccare con fireball
 #################################################
