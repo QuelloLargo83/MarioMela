@@ -297,6 +297,7 @@ def collisione():
         if bowserobj.rect.colliderect(m.rect):
             mela_sound.play()
             mele.remove(m)  
+            bowserobj.update_power_bar(10)
             bowserobj.InitMov +=2
 
     for c in cherry:
