@@ -24,6 +24,7 @@ class Bowser():
         self.limitFireballPower = cfg.BOWSER_POWER_LEVEL_THRESHOLD # limite della percentuale di potenza necessaria per attivare la fireball
         self.Fireballs = []
         self.left = False
+        self.direzione = 1
     
     def disegna(self, screen):
         screen.blit(self.dis,self.rect)
