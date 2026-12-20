@@ -28,7 +28,8 @@ class Bowser():
     
     def disegna(self, screen):
         screen.blit(self.dis,self.rect)
-        self.PowerBar.disegna(screen,300, 20, 200, 20)
+        PowerBarWidth = 600
+        self.PowerBar.disegna(screen,screen.get_width()/2- PowerBarWidth/2, 20, PowerBarWidth, 40)
 
         if self.PowerBar.current_power >= self.limitFireballPower:
             #  print("Fireball activated")
