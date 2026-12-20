@@ -17,8 +17,8 @@ class PowerBar:
     def __init__(self, max_power):
         self.max_power = max_power
         self.current_power = 0
-        self.height = 40
-        self.width = 200
+        self.height = 40  # Altezza predefinita della barra di potenza
+        self.width = 200  # Larghezza predefinita della barra di potenza
         self.bar_color = (0, 255, 0)
         self.bg_color = (255, 0, 0)
         self.border_color = (0, 0, 0)
