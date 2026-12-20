@@ -37,6 +37,8 @@ class Bowser():
 
         if self.left:
             self.disegna_flip(screen)
+            # if self.FireballActive:
+            #     self.Fireball.disegna_flip(screen)
             fireballDirection = -1
         else:
             fireballDirection = 1

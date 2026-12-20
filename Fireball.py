@@ -19,6 +19,10 @@ class Fireball():
     def disegna(self, screen):
         screen.blit(self.image, self.rect)
 
+    def disegna_flip(self, screen):
+        flipped_image = pygame.transform.flip(self.image, True, False)
+        screen.blit(flipped_image, self.rect)
+
     def kill(self):
         pass
 
