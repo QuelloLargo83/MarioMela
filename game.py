@@ -320,6 +320,14 @@ def aggiorna():
     pygame.time.Clock().tick(FPS) #regola la velocità del ciclo principale
 
 
+# def ResetGame():
+#     global counter_gioco
+#     counter_gioco = MAX_TIME
+#     stop()
+#     mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
+#     bowserobj.update_power_bar(0)
+
+
 # inizializzo il personaggio
 mario_rect, mario, mario_flip = inizializza()
 
@@ -392,6 +400,7 @@ while 1:
         counter_gioco = MAX_TIME
         stop()        
         mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
+        bowserobj.reset_power_bar()
     
     # gestione movimento casuale di bowser
     
@@ -416,6 +425,7 @@ while 1:
             counter_gioco = MAX_TIME
             stop()        
             mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
+            bowserobj.reset_power_bar()
     
 
     # se il personaggio colpisce il cattivo
@@ -424,4 +434,5 @@ while 1:
         counter_gioco = MAX_TIME
         stop()        
         mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
-        
+        bowserobj.reset_power_bar()
+

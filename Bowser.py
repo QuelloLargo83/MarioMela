@@ -135,5 +135,8 @@ class Bowser():
         self.PowerBar.increase_power(amount)
         # print(f"Updated power: {self.PowerBar.current_power}")
 
-        
+    def reset_power_bar(self):
+        """reset della barra di potenza di bowser
+        """
+        self.PowerBar.current_power = 0
             
