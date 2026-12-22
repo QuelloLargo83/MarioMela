@@ -14,8 +14,11 @@ ifneq ($(findstring Python 3.11,$(shell py -3.11 --version 2>&1)),)
 python = py -3.11
 else ifneq ($(findstring Python 3.11,$(shell python --version 2>&1)),)
 python = python
+$(info "[WINDOWS] Using python: $(python)")
 else
-$(error [WINDOWS] python3.11 is not installed)
+$(info [WINDOWS] python3.11 is not installed)
+$(info "[WINDOWS] Using python: $(python)")
+python = python
 endif
 ############# End of Windows specific settings #######################
 
