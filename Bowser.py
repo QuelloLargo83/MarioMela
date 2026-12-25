@@ -45,15 +45,20 @@ class Bowser():
     
         # print(f"Current orientation: {'left' if self.left else 'right'}")
 
-        # ogni due tick del timer di gioco, muovo la fireball se attiva
-        # ne devo creare una nuova istanza ogni volta che si muove
-        if self.FireballActive and self.actualtimer % 2 == 0:
+        # una fireball alla volta: ne lancio una nuova solo quando la precedente è uscita dallo schermo
+        if self.FireballActive and not self.Fireballs:
             #  print(f"Fireball active at timer: {self.actualtimer}")
-             self.Fireballs.append(Fireball( fireballDirection * 50 + self.rect.centerx, self.rect.centery , self.InitMov,cfg.FIREBALL_IMG))
-            
-             for fb in self.Fireballs:
-                 fb.disegna(pygame.display.get_surface())
-                 fb.move(self.InitMov * fireballDirection, 1 * fireballDirection)
+             self.Fireballs.append(Fireball( fireballDirection * 50 + self.rect.centerx, self.rect.centery , self.InitMov,cfg.FIREBALL_IMG, fireballDirection))
+
+        # ogni fireball usa la direzione con cui è stata lanciata, non quella attuale di bowser
+        for fb in self.Fireballs:
+            if fb.direction < 0:
+                fb.disegna_flip(pygame.display.get_surface())
+            else:
+                fb.disegna(pygame.display.get_surface())
+            fb.move(self.InitMov * fb.direction, 1 * fb.direction)
+
+        self.Fireballs = [fb for fb in self.Fireballs if fb.alive]
 
   
     def disegna_flip(self, screen):

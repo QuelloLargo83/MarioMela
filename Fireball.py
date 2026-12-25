@@ -1,12 +1,14 @@
 import pygame
 
 class Fireball():
-    def __init__(self, x, y, speed,image):
+    def __init__(self, x, y, speed,image, direction=1):
         super().__init__()
         self.image = pygame.image.load(image).convert_alpha()
         self.rect = self.image.get_rect(center=(x, y))
         self.speed = speed
+        self.direction = direction # 1 destra, -1 sinistra: resta quella con cui è stata lanciata
         self.collision = False
+        self.alive = True
     
     def move(self, dx, dy):
         # lo speed segue il verso di dx: a sinistra la fireball va indietro quanto a destra va avanti
@@ -25,7 +27,7 @@ class Fireball():
         screen.blit(flipped_image, self.rect)
 
     def kill(self):
-        pass
+        self.alive = False
 
     def check_collision(self, other_rect):
         if not hasattr(self, 'collision'):

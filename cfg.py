@@ -58,5 +58,5 @@ MAIN_THEME = 'MUSIC'+ bars + 'maintheme.ogg'
 DB_PATH_NAME = 'DB'
 SCORE_DB_FILE = 'scores.db'
 PIXEL_BASE_BACKGROUND = 100
-BOWSER_POWER_LEVEL_THRESHOLD = 30 # livello di potenza necessario per Bowser per attaccare con fireball
+BOWSER_POWER_LEVEL_THRESHOLD = 0 # livello di potenza necessario per Bowser per attaccare con fireball
 #################################################

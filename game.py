@@ -426,6 +426,8 @@ while 1:
             stop()        
             mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
             bowserobj.reset_power_bar()
+            for fb in bowserobj.Fireballs:
+                fb.kill()
     
 
     # se il personaggio colpisce il cattivo
@@ -435,4 +437,6 @@ while 1:
         stop()        
         mario_rect, mario, mario_flip = inizializza() # ad ogni game over rifaccio scegliere il personaggio
         bowserobj.reset_power_bar()
+        for fb in bowserobj.Fireballs:
+            fb.kill()
 
