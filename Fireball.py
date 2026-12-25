@@ -9,7 +9,8 @@ class Fireball():
         self.collision = False
     
     def move(self, dx, dy):
-        self.rect.x += dx + self.speed
+        # lo speed segue il verso di dx: a sinistra la fireball va indietro quanto a destra va avanti
+        self.rect.x += dx + (self.speed if dx >= 0 else -self.speed)
         self.rect.y += dy + self.speed
         if self.rect.right < 0 or self.rect.left > pygame.display.get_surface().get_width():
             self.kill()
