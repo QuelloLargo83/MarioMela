@@ -27,7 +27,11 @@ class Bowser():
         self.direzione = 1
     
     def disegna(self, screen):
-        screen.blit(self.dis,self.rect)
+        # disegno una sola versione di bowser: flip se è girato a sinistra, altrimenti normale
+        if self.left:
+            self.disegna_flip(screen)
+        else:
+            screen.blit(self.dis,self.rect)
         PowerBarWidth = 600
         self.PowerBar.disegna(screen,screen.get_width()/2- PowerBarWidth/2, 20, PowerBarWidth, 40)
 
@@ -36,7 +40,6 @@ class Bowser():
              self.FireballActive = True
 
         if self.left:
-            self.disegna_flip(screen)
             # if self.FireballActive:
             #     self.Fireball.disegna_flip(screen)
             fireballDirection = -1
