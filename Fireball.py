@@ -29,6 +29,9 @@ class Fireball():
     def kill(self):
         self.alive = False
 
+    def increase_speed(self, amount):
+        self.speed += amount
+
     def check_collision(self, other_rect):
         if not hasattr(self, 'collision'):
             self.collision = False

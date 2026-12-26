@@ -301,6 +301,9 @@ def collisione():
             mela_sound.play()
             mele.remove(m)  
             bowserobj.update_power_bar(10)
+            # aumento la velocità delle fireball già presenti e di Bowser stesso
+            for fb in bowserobj.Fireballs:
+                fb.increase_speed(2)
             bowserobj.InitMov +=2
 
     for c in cherry:
